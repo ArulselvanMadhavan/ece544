@@ -1,0 +1,21 @@
+#+TITLE: ECE544 - Lab1
+#+AUTHOR: Arul
+#+OPTIONS: toc:nil
+* 1D slab waveguide
+
+[[./1d_slab.png][1D slab waveguide]]
+
+Direction of propagation: z (not what you can observe from the linked diagram)
+Transverse direction: direction perpendicular to direction of propagation
+
+Maxwell's equation: Predicts how EM waves behave when confined by waveguide structures. Helps determine permissible modes, propagation constants and how energy is confined and transmitted within the waveguide.
+
+#+OPTIONS: tex:t
+
+$$
+\nabla^2 \mathbf{E} - \mu\epsilon \frac{\partial^2 \mathbf{E}}{\partial t^2} = 0
+$$
+
+$$
+\nabla^2 \mathbf{H} - \mu\epsilon \frac{\partial^2 \mathbf{H}}{\partial t^2} = 0
+$$

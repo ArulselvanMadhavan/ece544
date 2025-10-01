@@ -1,0 +1,59 @@
+#+TITLE: ECE544 - HW1
+#+AUTHOR: Arulselvan Madhavan
+#+OPTIONS: toc:nil
+#+BIBLIOGRAPHY: references.bib
+#+CITE_EXPORT: csl ../csl-styles/ieee.csl
+#+LATEX_HEADER: \usepackage[backend=biber,style=authoryear]{biblatex}
+#+BIBLIOGRAPHY: references.bib
+
+* Summary of [cite:Silicon Photonics for Extreme Scale Computing @SiPh4XSS]
+This paper talks how Silicon Photonics(SiP) can be leveraged to build interconnection networks that can enable Exascale(10^18) computing systems(Extreme scale). The main reason to focus on communication is that the growth in communication bandwidth hasn't kept up with compute growth. SiP offers an alluring choice for interconnects because of its ability to achieve high-bandwidth, low latency links. Optical links are already energy efficient in long-distance communications. SiP's ability to do WDM(wavelength division multiplexing) and energy-efficient microring resonators(MRR) may provide the energy efficient links needed to achieve Exascale computing systems.
+
+MRRs can perform many interconnect functions by acting as active-modulators, optical switches and passive wavelength-selection filters. For example, as modulators, MRRs leverage the plasma-dispersion effect of Si and provide a way to change the effective refractive index of the ring by injecting or depleting charge carriers. This delivers high-speed modulations with low-energy consumption.
+
+Multiple MRRs can be placed along a single waveguide in a chip in such a way that there is no crosstalk between channels. Figure 3 from [cite:@SiPh4XSS], shows three rings sharing a single waveguide. They can be configured to resonate to different wavelengths. MRRs can offer high-speed modulation achieving data rate of 800Gbps and energy levels of 1-2pJ/bit. Too high bit rate increase electronics drive power. Too low bit rate wastes optical power. A nice balance has to be achieved between the two.
+
+MRRs also allow easy integration with electronic components. Goal of integration of electronic and optical components is to maximize IO bandwidth density and minimize coupling loss. The paper compares 2D, 3D and 2.5D integration of electronic and optical components and mentions that 2.5D integration is the best choice for the current landscape as it allows large system integration with good I/O scaling and optical redistribution through the interposer.
+
+SiP can be used to implement switches that can perform fast switching, high bandwidth and low energy. There are multiple SiP based switch implementations namely MZI, MEMS and MRRs. A unique feature of SiP switches is that they allow easy reconfigurability. The paper proposes Flexfly topology based photonic switches that allow dynamic reconfigurability. The testbed consisted of 32-server supercomputer with 4 groups, each containing electrical ToR connecting to a SiP switch.
+
+SiP interconnects enables disaggregated architecture by providing high-speed, low-energy links. The paper shows OC-MCM that comprises of memory, GPU, FPGA, switch and CMP on a single board. There are packaging complexities that will be challenging to overcome. One such packaging problem is in the integration photonic switches with photonic links. Integrating transceivers and switches on the same PIC will pose routing challenges in the large number of electrical, DC and RF signals. Separate PICs connected by interposer has reliability challenges stemming from alignment between edge couplers and waveguides. Also, SiP switches have high insertion loss.
+
+* Summary of [cite:Silicon Photonics for Energy-efficient many core computing@SiPhsurvey]
+This survey examines the role of SiP in addressing critical energy efficiency challenges in manycore computing systems. As processor cores continue to increase in number, traditional electrical interconnects become bottlenecks due to high power consumption, limited bandwidth, and significant latency issues. In addition to power consumption of electrical interconnects, there are bandwidth limitations with copper-based interconnects that restrict data throughput. Also, thermal management becomes increasingly difficult with dense electrical routing, and process variations and thermal variations significantly impact system reliability and performance.
+
+SiP presents a promising alternative to traditional electrical interconnects, offering several key advantages. Optical interconnects consume significantly less power per bit transmitted compared to electrical alternatives, especially over longer distances. This is crucial for manycore systems where inter-core communication dominates power consumption. Photonic interconnects can achieve much higher data rates than electrical interconnects, addressing the bandwidth bottleneck in manycore systems. Optical signals propagate at the speed of light, providing lower latency communication between cores. SiP leverages existing CMOS fabrication processes, enabling cost-effective integration with electronic components.
+
+SiP components for manycore applications: Silicon waveguides enable efficient light routing between cores with minimal loss and crosstalk. High-speed modulators encode data onto optical signals with low power consumption. Fast, sensitive photodetectors convert optical signals back to electrical form. WDM allows multiple data channels to be transmitted simultaneously on different wavelengths, dramatically increasing bandwidth.
+
+SiP can be integrated into NoC architectures, including hybrid electrical-optical NoCs that combine the benefits of both technologies. The paper also discusses topology design considerations for photonic NoCs, and routing algorithms optimized for optical interconnects.
+
+SiP challenges: Integrating photonic and electronic components requires sophisticated fabrication processes and precise alignment. Photonic components are sensitive to temperature variations, requiring careful thermal management. Manufacturing variations can significantly impact photonic component performance, necessitating robust design techniques. Long-term reliability of photonic components in computing environments needs further investigation.
+
+SiP research is addressing these challenges in several ways - advanced modulation schemes for higher data rates and lower power consumption, improved fabrication techniques to reduce process variations, thermal management strategies for stable photonic operation, and design automation tools for photonic NoC synthesis and optimization. This work provides a comprehensive foundation for researchers working on next-generation manycore computing systems, demonstrating that SiP offers a viable path toward energy-efficient, high-performance computing architectures that can scale to hundreds or thousands of cores while maintaining acceptable power consumption levels.
+
+* Five SiP research groups in universities
+
+| University & Group                                                                   | Focus Areas                                                                                   |
+|--------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------|
+| UC Santa Barbara, Bowers Group                                                       | Hybrid silicon lasers, modulators, high-speed photonic integration, CMOS-compatible photonics |
+| University of Southampton, Silicon Photonics Group                                   | Devices, circuits, optoelectronic integration, industrial collaboration                       |
+| University of California San Diego, Integrated Photonics Research Group (Mookherjea) | Nonlinear photonics, quantum optics, nanophotonic device modeling, data center networks       |
+| University of Rochester, Silicon Photonics & EPICs                                   | Electronic-photonic circuits, integrated photonics for communications, free-space optics      |
+| Georgia Institute of Technology, Photonics Research Group (Adibi)                    | Nanophotonics, simulation tools (FDTD, PWE), biosensing, optical imaging                      |
+
+* Five SiP research groups in industries
+
+| Company                  | Research Focus                                                                                     |
+|--------------------------+----------------------------------------------------------------------------------------------------|
+| Intel Corporation        | Data center optics, cloud infrastructure, optical I/O for CPUs, hybrid photonic-electronic systems |
+| Cisco Systems Inc.       | High-speed optical interconnects, network integration, scalable switch/router photonics            |
+| AIM Photonics            | Prototyping, manufacturing, packaging, and design enablement for silicon photonic chips            |
+| NeoPhotonics Corporation | Ultra-fast lasers, optoelectronics, COSA transceivers, high-speed digital optical signals          |
+| STMicroelectronics       | Imaging solutions, integrated sensors, and custom silicon photonics devices                        |
+
+* Two most recent advances in SiP
+Copackaged Optics is the tight integration of optical components(PICs) with the same package as electrical ASICs (processors). This is being applied to speed up AI accelerators.
+Silicon Photonics is being considered for FHE - Fully Homomorphic Encryption. FHE requires enormous amount of compute and it is also highly parallel in nature. So, SiP interconnects can provide high scale-up domains for FHE acceleration.
+* References
+#+print_bibliography: :style numbered
